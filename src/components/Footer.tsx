@@ -1,6 +1,7 @@
 ﻿import { Link } from 'react-router-dom';
 import { SecurityBadges } from './SecurityBadges';
 import { SecuritySeal } from './SecuritySeal';
+import { COMPANY } from '../lib/company';
 
 export function Footer() {
   return (
@@ -63,6 +64,12 @@ export function Footer() {
             <Link to="/politica-de-privacidade" className="hover:text-white transition-colors">Privacidade</Link>
           </div>
         </div>
+
+        {/* mb-24 no celular: deixa a linha rolar acima dos botões flutuantes (LEO / Inscrever-se agora) */}
+        <p className="mt-4 mb-24 md:mb-0 text-center text-[11px] leading-relaxed break-words" style={{ color: '#6b7280' }}>
+          {COMPANY.name} · CNPJ {COMPANY.cnpj} · {COMPANY.address} ·{' '}
+          <a href={`mailto:${COMPANY.email}`} className="hover:text-white transition-colors">{COMPANY.email}</a>
+        </p>
       </div>
     </footer>
   );

@@ -9,6 +9,7 @@ import { trackEventView, trackShare } from '../utils/analytics';
 import { ReviewSection } from '../components/ReviewSection';
 import { isRegistrationOpen, isSoldOut } from '../utils/registrationStatus';
 import { kitPickupText } from '../lib/kitPickup';
+import { COMPANY_LINE } from '../lib/company';
 
 function useCountdown(targetDate: string) {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -307,6 +308,7 @@ export function EventDetailPage() {
                 <div className="max-h-96 overflow-y-auto pr-1">
                   <p className="text-gray-700 leading-relaxed whitespace-pre-line">{event.regulations || event.additional_info}</p>
                 </div>
+                <p className="mt-3 pt-3 border-t text-xs text-gray-400 break-words">Inscrições pela plataforma {COMPANY_LINE}</p>
               </div>
             )}
 

@@ -14,7 +14,7 @@ const HTML_OPEN = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"
 const HTML_CLOSE = '</body></html>'
 const BASE_STYLE = 'font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;'
 const HEADER = '<div style="background:#000;padding:24px;text-align:center;border-bottom:3px solid #C9A84C;"><h1 style="color:#C9A84C;font-size:28px;font-weight:900;margin:0;letter-spacing:2px;">022RUNNERS</h1><p style="color:#94a3b8;font-size:12px;margin:4px 0 0;">RUNNING COMMUNITY - REGIAO DOS LAGOS RJ</p></div>'
-const FOOTER = '<div style="background:#f9fafb;padding:16px;text-align:center;border-top:1px solid #e5e7eb;"><p style="color:#9ca3af;font-size:11px;margin:0;">022runners.com.br - Sao Pedro da Aldeia, RJ</p><p style="color:#9ca3af;font-size:11px;margin:4px 0 0;">Duvidas? WhatsApp: (22) 97404-4125</p></div>'
+const FOOTER = '<div style="background:#f9fafb;padding:16px;text-align:center;border-top:1px solid #e5e7eb;"><p style="color:#9ca3af;font-size:11px;margin:0;">022runners.com.br - Sao Pedro da Aldeia, RJ</p><p style="color:#9ca3af;font-size:11px;margin:4px 0 0;">Duvidas? WhatsApp: (22) 97404-4125</p><p style="color:#9ca3af;font-size:11px;margin:4px 0 0;">022Runners - CNPJ 70.365.799/0001-03 - <a href="mailto:atendimento@022runners.com.br" style="color:#9ca3af;">atendimento@022runners.com.br</a></p></div>'
 
 function row(label: string, value: string) {
   return `<tr><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;color:#6b7280;font-size:13px;width:40%;">${label}</td><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;color:#111827;font-size:13px;font-weight:600;">${value}</td></tr>`
