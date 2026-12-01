@@ -31,6 +31,9 @@ const SocialGeneratorPage   = lazy(() => import('./pages/SocialGeneratorPage').t
 const SelectProfilePage     = lazy(() => import('./pages/SelectProfilePage').then(m => ({ default: m.SelectProfilePage })));
 const ForgotPasswordPage    = lazy(() => import('./pages/ForgotPasswordPage').then(m => ({ default: m.ForgotPasswordPage })));
 const ResetPasswordPage     = lazy(() => import('./pages/ResetPasswordPage').then(m => ({ default: m.ResetPasswordPage })));
+const TermsPage             = lazy(() => import('./pages/LegalPages').then(m => ({ default: m.TermsPage })));
+const PrivacyPage           = lazy(() => import('./pages/LegalPages').then(m => ({ default: m.PrivacyPage })));
+const ContactPage           = lazy(() => import('./pages/LegalPages').then(m => ({ default: m.ContactPage })));
 
 function PageSpinner() {
   return (
@@ -98,6 +101,9 @@ function App() {
                     <SocialGeneratorPage />
                   </ProtectedRoute>
                 } />
+                <Route path="termos-de-uso" element={<TermsPage />} />
+                <Route path="politica-de-privacidade" element={<PrivacyPage />} />
+                <Route path="contato" element={<ContactPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>
