@@ -463,8 +463,10 @@ export function OrganizerDashboard() {
     if (!/^[A-Z0-9+]+$/.test(code)) { setCouponError('Código deve conter apenas letras maiúsculas, números e +.'); return; }
     if (!value || value <= 0) { setCouponError('Informe um valor de desconto válido.'); return; }
     if (couponForm.discount_type === 'percent' && value > 100) { setCouponError('Desconto percentual não pode ser maior que 100%.'); return; }
+    // Cada cupom pertence a um evento só — sem evento ele não vale em lugar nenhum.
+    if (!couponForm.event_id) { setCouponError('Escolha o evento do cupom.'); return; }
 
-    if (couponForm.discount_type === 'fixed' && couponForm.event_id) {
+    if (couponForm.discount_type === 'fixed') {
       const ev = events.find(e => e.id === couponForm.event_id);
       const prices = (ev?.distances || []).flatMap((d: any) => (d.lots || []).map((l: any) => Number(l.price) || Infinity));
       const minPrice = prices.length > 0 ? Math.min(...prices) : Infinity;
@@ -487,7 +489,7 @@ export function OrganizerDashboard() {
         discount_value: value,
         max_uses: couponForm.max_uses ? parseInt(couponForm.max_uses) : null,
         valid_until: couponForm.valid_until || null,
-        event_id: couponForm.event_id || null,
+        event_id: couponForm.event_id,
         organizer_id: user?.id,
         active: true,
       });
@@ -1600,13 +1602,13 @@ export function OrganizerDashboard() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Aplicar a</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Evento</label>
                   <select
                     value={couponForm.event_id}
                     onChange={e => setCouponForm(p => ({ ...p, event_id: e.target.value }))}
                     className="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#C9A84C]"
                   >
-                    <option value="">Todos os eventos</option>
+                    <option value="" disabled>Selecione o evento</option>
                     {events.map(ev => <option key={ev.id} value={ev.id}>{ev.title}</option>)}
                   </select>
                 </div>

@@ -110,7 +110,7 @@ export function AdminDashboard() {
     const { data } = await supabase
       .from('coupons')
       .select('*')
-      .or(`event_id.eq.${eventId},event_id.is.null`)
+      .eq('event_id', eventId)
       .eq('active', true);
     setEventCoupons(data || []);
     setLoadingEventCoupons(false);
