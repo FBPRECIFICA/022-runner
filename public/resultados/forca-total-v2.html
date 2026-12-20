@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0d13">
+<title>Pódio · Força Total</title>
+<style>
+:root{--gold:#d4af37;--gold-l:#f1d98a;--gold-d:#9c7a22;--silver:#c7ccd6;--bronze:#cd7f32;
+  --bg:#0a0d13;--card:#12161f;--card2:#161b24;--line:#232a36;--text:#e6e6e6;--muted:#8891a0;}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Arial,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%;}
+
+/* ABERTURA */
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;}
+.hero-bg{position:absolute;inset:-20%;background:
+  radial-gradient(40% 35% at 30% 35%,rgba(212,175,55,.16),transparent 70%),
+  radial-gradient(35% 30% at 72% 62%,rgba(212,175,55,.10),transparent 70%),
+  radial-gradient(60% 50% at 50% 110%,rgba(27,33,48,.9),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate;will-change:transform;}
+.hero-grain{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px);pointer-events:none;}
+@keyframes drift{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.06)}}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;}
+.hero.has-video video{opacity:1;}
+.hero.has-video .hero-bg{display:none;}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,19,.55),rgba(10,13,19,.35) 40%,var(--bg) 98%);}
+.hero-in{position:relative;z-index:2;padding:0 22px;will-change:transform,opacity;}
+.hero-logo{width:132px;height:auto;border-radius:16px;background:#fff;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.5);}
+.brand{margin-top:22px;font-size:13px;letter-spacing:5px;color:var(--gold);font-weight:800;}
+.brand span{color:#fff;}
+.hero h1{font-size:clamp(28px,7vw,52px);line-height:1.05;margin:12px 0 10px;color:#fff;font-weight:800;letter-spacing:.3px;}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero .sub{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.hero .tagof{display:inline-block;margin-top:18px;font-size:10px;letter-spacing:2px;font-weight:800;color:#0a0d13;background:var(--gold);padding:4px 12px;border-radius:20px;text-transform:uppercase;}
+.hint{position:absolute;bottom:26px;left:0;right:0;z-index:2;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.hint i{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:hint 2.2s ease-in-out infinite;}
+@keyframes hint{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.rota{position:absolute;z-index:1;inset:12% 8%;width:84%;height:76%;opacity:.55;pointer-events:none;display:none;}
+.rota.on{display:block;}
+.rota path{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* LINHA QUE LIGA AS TELAS */
+.main{position:relative;max-width:1000px;margin:0 auto;padding:10px 16px 60px 40px;}
+.thread{position:absolute;left:18px;top:0;bottom:120px;width:2px;background:rgba(212,175,55,.12);border-radius:2px;}
+.thread-fill{position:absolute;inset:0;background:linear-gradient(var(--gold-l),var(--gold));transform-origin:top;transform:scaleY(0);border-radius:2px;will-change:transform;}
+.node{position:absolute;left:-26px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid rgba(212,175,55,.35);transition:background .3s,border-color .3s,box-shadow .3s;}
+.node.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(212,175,55,.15);}
+
+.sec{position:relative;padding-top:56px;}
+.sec-title{position:relative;display:flex;align-items:center;gap:12px;margin:0 0 22px;}
+.sec-title h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin:0;font-weight:800;}
+.sec-title .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);}
+.sec-title .tag{font-size:10px;letter-spacing:1.5px;color:#0a0d13;background:var(--gold);padding:3px 10px;border-radius:20px;font-weight:800;text-transform:uppercase;}
+.sec-kicker{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin:-12px 0 20px;}
+
+/* PÓDIO EM DEGRAUS */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:8px auto 34px;max-width:640px;}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.medal{position:relative;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:22px;color:#1a1408;margin-bottom:12px;overflow:hidden;will-change:transform,opacity;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),inset 0 -6px 10px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.45);}
+.medal span{position:relative;z-index:1;}
+.m1{width:70px;height:70px;font-size:26px;background:radial-gradient(circle at 35% 30%,#fff3c4,#f1d98a 30%,#c99a2e 70%,#8a6418);}
+.m2{background:radial-gradient(circle at 35% 30%,#ffffff,#e3e7ee 35%,#a3abb8 75%,#6f7784);}
+.m3{background:radial-gradient(circle at 35% 30%,#ffd9b0,#e3a565 35%,#a8652c 75%,#6e3d15);}
+.m1::after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;transform:rotate(25deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 5.5s ease-in-out infinite 1.5s;}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.pinfo{will-change:opacity,transform;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;width:100%;}
+.plab{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.c1 .plab{color:var(--gold-l);}
+.pn{font-size:13.5px;font-weight:700;color:#fff;line-height:1.25;padding:0 2px;overflow-wrap:anywhere;}
+.c1 .pn{font-size:15px;}
+.pt{font-size:15px;color:var(--gold);font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;}
+.c1 .pt{font-size:18px;}
+.pb{font-size:10.5px;color:var(--muted);margin-top:2px;margin-bottom:10px;}
+.step{width:100%;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;
+  font-size:30px;font-weight:900;color:rgba(255,255,255,.14);transform-origin:bottom;will-change:transform;
+  background:linear-gradient(180deg,#1d2330,#141922);border:1px solid var(--line);border-bottom:none;}
+.c1 .step{height:150px;background:linear-gradient(180deg,rgba(212,175,55,.32),#161b24 70%);border-color:rgba(212,175,55,.5);color:rgba(241,217,138,.35);}
+.c2 .step{height:108px;border-color:rgba(199,204,214,.35);}
+.c3 .step{height:80px;border-color:rgba(205,127,50,.35);}
+.podium-base{height:1px;max-width:640px;margin:-34px auto 34px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+
+/* CATEGORIAS */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+.cat-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;}
+.cat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--line);}
+.cat-head h3{margin:0;font-size:12.5px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;}
+.cat-head .fx{font-size:10px;color:var(--muted);}
+.cat-list{list-style:none;margin:0;padding:0;}
+.cat-list li{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:12.5px;border-bottom:1px dashed rgba(255,255,255,.05);}
+.cat-list li:last-child{border-bottom:none;}
+.rank{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#0a0d13;}
+.rank.r1{background:linear-gradient(145deg,#f1d98a,#b8892a);}
+.rank.r2{background:linear-gradient(145deg,#eef1f5,#9aa2af);}
+.rank.r3{background:linear-gradient(145deg,#e3a565,#9c5a24);}
+.rank.plain{color:var(--muted);border:1px solid var(--line);}
+.cname{flex:1;color:#e6e6e6;font-weight:600;min-width:0;}
+.ctime{color:var(--muted);font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* CARTÃO */
+.share{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;}
+.share p{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.5;}
+.search{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:24px;padding:12px 18px;color:#fff;font-size:15px;outline:none;}
+.search:focus{border-color:rgba(212,175,55,.6);}
+.sugs{list-style:none;margin:8px 0 0;padding:0;}
+.sugs button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:#e6e6e6;padding:11px 6px;font-size:14px;display:flex;justify-content:space-between;gap:10px;cursor:pointer;}
+.sugs button small{color:var(--muted);white-space:nowrap;}
+.sugs button:hover{color:var(--gold-l);}
+.card-out{display:none;margin-top:18px;text-align:center;}
+.card-out.on{display:block;}
+.card-out canvas{width:100%;max-width:300px;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5);}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.btn{border:0;border-radius:30px;padding:12px 24px;font-size:12.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  background:linear-gradient(145deg,var(--gold-l),var(--gold));color:#12161f;}
+.btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);}
+
+/* RESULTADO COMPLETO */
+.full-toggle-wrap{text-align:center;margin:10px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+.full-results{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.full-results.open{max-height:100000px;}
+.full-results-inner{padding-top:20px;}
+.official-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);border:1.5px solid var(--gold);border-radius:30px;padding:11px 22px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none;}
+.official-link svg{width:13px;height:13px;}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.tab-btn{background:var(--card2);border:1px solid var(--line);color:var(--muted);padding:9px 16px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;}
+.tab-btn.active{background:var(--gold);color:#12161f;border-color:var(--gold);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.res-search{width:100%;max-width:340px;display:block;margin:0 auto 16px;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:9px 16px;color:#fff;font-size:13px;outline:none;}
+table.full-table{width:100%;border-collapse:collapse;background:var(--card);}
+table.full-table thead th{text-align:left;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:#0a0d13;background:var(--gold);padding:9px 8px;position:sticky;top:0;}
+table.full-table th.c,table.full-table td.c{text-align:center;}
+table.full-table tbody td{padding:8px;border-bottom:1px solid var(--line);font-size:12px;color:#d6dae2;}
+table.full-table tbody td.c{color:var(--muted);white-space:nowrap;}
+table.full-table tbody tr:nth-child(even){background:#161b24;}
+table.full-table tbody tr.pos-1 td:first-child,table.full-table tbody tr.pos-2 td:first-child,table.full-table tbody tr.pos-3 td:first-child{font-weight:800;color:var(--gold);}
+.table-scroll{max-height:640px;overflow:auto;border-radius:10px;border:1px solid var(--line);}
+.res-name{color:#fff;font-weight:600;}
+.footer{margin-top:50px;text-align:center;font-size:10.5px;color:#4a5262;letter-spacing:1px;}
+.footer .b{color:var(--gold);font-weight:700;}
+
+@media (max-width:560px){
+  .main{padding-left:34px;padding-right:12px;}
+  .thread{left:14px;}
+  .node{left:-24px;}
+  .podium{gap:6px;}
+  .medal{width:46px;height:46px;font-size:18px;}
+  .m1{width:56px;height:56px;font-size:21px;}
+  .pn{font-size:11.5px;} .c1 .pn{font-size:12.5px;}
+  .pt{font-size:13px;} .c1 .pt{font-size:15px;}
+  .plab{font-size:8.5px;letter-spacing:1.2px;}
+  .c1 .step{height:118px;} .c2 .step{height:84px;} .c3 .step{height:62px;}
+  .step{font-size:24px;}
+  .pinfo{min-height:104px;}
+  table.full-table tbody td{font-size:11.5px;padding:7px 5px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg,.hint i,.m1::after{animation:none;}
+  .reveal{opacity:1;transform:none;transition:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <video id="heroVideo" muted loop playsinline autoplay preload="metadata" poster="/resultados/media/forca-total-abertura.jpg" aria-hidden="true">
+    <source src="/resultados/media/forca-total-abertura.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <svg class="rota" id="rota" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path d=""/></svg>
+  <div class="hero-in">
+    <img class="hero-logo" src="/resultados/forca-total-logo.jpeg" alt="Força Total · Treinamento Funcional">
+    <div class="brand">022<span>RUNNERS</span></div>
+    <h1>1ª Corrida e Caminhada<br><em>Força Total</em></h1>
+    <div class="sub">20/12/2026 · Lagoa do Balneário · São Pedro da Aldeia</div>
+    <div class="tagof">Resultado oficial</div>
+  </div>
+  <div class="hint">Role para ver o pódio<i></i></div>
+</header>
+
+<main class="main">
+  <div class="thread"><div class="thread-fill"></div></div>
+
+  <section class="sec">
+    <div class="sec-title"><span class="node"></span><h2>Pódio Geral · Feminino</h2><div class="ln"></div><span class="tag">5KM</span></div>
+    <div class="podium" data-podium>
+      <div class="col c2">
+        <div class="medal m2"><span>2</span></div>
+        <div class="pinfo">
+          <div class="plab">2º lugar</div>
+          <div class="pn">Kariny Guimarães da Silva</div>
+          <div class="pt" data-t="1449">24:09</div>
+          <div class="pb">Nº 117</div>
+        </div>
+        <div class="step"><span>2</span></div>
+      </div>
+      <div class="col c1">
+        <div class="medal m1"><span>1</span></div>
+        <div class="pinfo">
+          <div class="plab">Campeã</div>
+          <div class="pn">Magnolia</div>
+          <div class="pt" data-t="1393">23:13</div>
+          <div class="pb">Nº 58</div>
+        </div>
+        <div class="step"><span>1</span></div>
+      </div>
+      <div class="col c3">
+        <div class="medal m3"><span>3</span></div>
+        <div class="pinfo">
+          <div class="plab">3º lugar</div>
+          <div class="pn">Daniele de Souza Silva</div>
+          <div class="pt" data-t="1493">24:53</div>
+          <div class="pb">Nº 108</div>
+        </div>
+        <div class="step"><span>3</span></div>
+      </div>
+    </div>
+    <div class="podium-base"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title"><span class="node"></span><h2>Pódio Geral · Masculino</h2><div class="ln"></div><span class="tag">5KM</span></div>
+    <div class="podium" data-podium>
+      <div class="col c2">
+        <div class="medal m2"><span>2</span></div>
+        <div class="pinfo">
+          <div class="plab">2º lugar</div>
+          <div class="pn">Leandro dos Santos Coelho</div>
+          <div class="pt" data-t="1281">21:21</div>
+          <div class="pb">Nº 51</div>
+        </div>
+        <div class="step"><span>2</span></div>
+      </div>
+      <div class="col c1">
+        <div class="medal m1"><span>1</span></div>
+        <div class="pinfo">
+          <div class="plab">Campeão</div>
+          <div class="pn">Jonath Carvalho Silva</div>
+          <div class="pt" data-t="1201">20:01</div>
+          <div class="pb">Nº 43</div>
+        </div>
+        <div class="step"><span>1</span></div>
+      </div>
+      <div class="col c3">
+        <div class="medal m3"><span>3</span></div>
+        <div class="pinfo">
+          <div class="plab">3º lugar</div>
+          <div class="pn">Fernando dos Santos Barbosa</div>
+          <div class="pt" data-t="1281">21:21</div>
+          <div class="pb">Nº 111</div>
+        </div>
+        <div class="step"><span>3</span></div>
+      </div>
+    </div>
+    <div class="podium-base"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title"><span class="node"></span><h2>Melhores por Categoria · Feminino</h2><div class="ln"></div><span class="tag">5KM</span></div>
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>Até 19 anos</h3><span class="fx">F0019</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Claudia Maria da Silva Fernandes de Carvalho</span><span class="ctime">37:44</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>20 a 29 anos</h3><span class="fx">F2029</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Luciane de Paula Mendes Silva</span><span class="ctime">28:14</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Julia de Almeida</span><span class="ctime">31:12</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Gabrielle da Silva Cunha</span><span class="ctime">31:41</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>30 a 39 anos</h3><span class="fx">F3039</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Yara Talita Camilo de Moura Pacheco</span><span class="ctime">26:42</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Roberta da Silva Souza</span><span class="ctime">27:15</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Marcelle Rangel Oliveira</span><span class="ctime">32:48</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>40 a 49 anos</h3><span class="fx">F4049</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Tassia Nogueira Santos da Silva</span><span class="ctime">27:08</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Fernanda Mattos Gonçalves</span><span class="ctime">31:04</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Aline Dias Mol</span><span class="ctime">32:00</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>50 a 59 anos</h3><span class="fx">F5059</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Neide Aparecida Silva Guterres</span><span class="ctime">29:53</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Ana Alacoque Arrais</span><span class="ctime">30:17</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Maria Luzeneide Alves de Brito</span><span class="ctime">36:01</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>60+ anos</h3><span class="fx">F6099</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Lidia Romao de Moraes</span><span class="ctime">32:26</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Maria da Penha Dias</span><span class="ctime">33:24</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Rosemeri Teixeira de Melo</span><span class="ctime">50:33</span></li>
+      </ul>
+    </div>
+  </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title"><span class="node"></span><h2>Melhores por Categoria · Masculino</h2><div class="ln"></div><span class="tag">5KM</span></div>
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>Até 19 anos</h3><span class="fx">M0019</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">João Guilherme Afonso de Sousa</span><span class="ctime">27:15</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Joao Helio</span><span class="ctime">33:54</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Iuri Chaves dos Santos Néo</span><span class="ctime">37:23</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>20 a 29 anos</h3><span class="fx">M2029</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Caio Eduardo Oliveira Moreira</span><span class="ctime">22:23</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Gabriel da Silva Lima</span><span class="ctime">23:38</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Felipe Matheus Lopes de Oliveira</span><span class="ctime">25:01</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>30 a 39 anos</h3><span class="fx">M3039</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Rodolpho Goncalves de Oliveira</span><span class="ctime">22:25</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Marcos Pinheiro</span><span class="ctime">23:47</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Joao Fernando Menezes</span><span class="ctime">24:56</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>40 a 49 anos</h3><span class="fx">M4049</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Agberto Nunes da Costa</span><span class="ctime">21:33</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Robson Nascimento</span><span class="ctime">28:14</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Marcos Vinicius Chaves dos Santos</span><span class="ctime">30:54</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>50 a 59 anos</h3><span class="fx">M5059</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Anderson Cardoso de Vasconcelos</span><span class="ctime">22:49</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Carlos Alberto do Nascimento</span><span class="ctime">27:59</span></li>
+        <li><span class="rank r3">3</span><span class="cname">Jorge Luiz Marques de Souza</span><span class="ctime">32:10</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>60+ anos</h3><span class="fx">M6099</span></div>
+      <ul class="cat-list">
+        <li><span class="rank r1">1</span><span class="cname">Joaquim Braz de Souza</span><span class="ctime">25:03</span></li>
+        <li><span class="rank r2">2</span><span class="cname">Gilson José de Azevedo</span><span class="ctime">32:59</span></li>
+      </ul>
+    </div>
+  </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title"><span class="node"></span><h2>Caminhada</h2><div class="ln"></div><span class="tag">3KM</span></div>
+    <div class="sec-kicker">Resultado por tempo · sem pódio</div>
+    <div class="cat-grid">
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>Caminhada · Feminino</h3><span class="fx">3KM</span></div>
+      <ul class="cat-list">
+        <li><span class="rank plain">1</span><span class="cname">Cleide Gomes</span><span class="ctime">36:48</span></li>
+        <li><span class="rank plain">2</span><span class="cname">Elza Alves da Silva</span><span class="ctime">37:53</span></li>
+        <li><span class="rank plain">3</span><span class="cname">Alexis Wielunski</span><span class="ctime">44:02</span></li>
+        <li><span class="rank plain">4</span><span class="cname">Claudia Benedita</span><span class="ctime">49:59</span></li>
+        <li><span class="rank plain">5</span><span class="cname">Ana Paula da Costa Melo de Oliveira</span><span class="ctime">50:22</span></li>
+      </ul>
+    </div>
+    <div class="cat-card reveal">
+      <div class="cat-head"><h3>Caminhada · Masculino</h3><span class="fx">3KM</span></div>
+      <ul class="cat-list">
+        <li><span class="rank plain">1</span><span class="cname">Pedro Paulo Viegas de Sá</span><span class="ctime">44:07</span></li>
+      </ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title"><span class="node"></span><h2>Seu Cartão de Resultado</h2><div class="ln"></div></div>
+    <div class="share">
+      <p>Digite seu nome para gerar a imagem do seu resultado no formato story, pronta para postar.</p>
+      <input class="search" id="cardSearch" type="search" placeholder="Seu nome ou número de peito" autocomplete="off">
+      <ul class="sugs" id="cardSugs"></ul>
+      <div class="card-out" id="cardOut">
+        <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+        <div class="btns">
+          <button class="btn" id="cardShare" type="button">Compartilhar</button>
+          <button class="btn ghost" id="cardDown" type="button">Baixar imagem</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title"><span class="node"></span><h2>Resultado Completo</h2><div class="ln"></div><span class="tag">Oficial</span></div>
+    <div class="full-toggle-wrap">
+      <button class="btn" id="fullToggleBtn" type="button" onclick="toggleFull()">Ver resultado completo</button>
+      <a class="official-link" href="https://www.apuracaodetempos.com.br/Resultados/templates/resultados.php?evento=1corridaecaminhadaforcatotal" target="_blank" rel="noopener nofollow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        Cronometragem
+      </a>
+    </div>
+    <div class="full-results" id="fullResults">
+      <div class="full-results-inner">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-fem" type="button" onclick="showTab('fem')">5KM Feminino</button>
+          <button class="tab-btn" id="tab-masc" type="button" onclick="showTab('masc')">5KM Masculino</button>
+          <button class="tab-btn" id="tab-cam" type="button" onclick="showTab('cam')">Caminhada</button>
+        </div>
+        <input class="res-search" id="resSearch" placeholder="Buscar por nome ou número..." oninput="filterTable()">
+      <div class="tab-panel active" id="panel-fem">
+        <div class="table-scroll">
+        <table class="full-table">
+          <thead><tr><th class="c">Pos.</th><th class="c">Nº</th><th>Nome</th><th class="c">Cat.</th><th class="c">Tempo</th></tr></thead>
+          <tbody>
+<tr class="pos-1"><td class="c">1º</td><td class="c">58</td><td class="res-name">Magnolia</td><td class="c">F40-49</td><td class="c">23:13</td></tr>
+<tr class="pos-2"><td class="c">2º</td><td class="c">117</td><td class="res-name">Kariny Guimarães da Silva</td><td class="c">F30-39</td><td class="c">24:09</td></tr>
+<tr class="pos-3"><td class="c">3º</td><td class="c">108</td><td class="res-name">Daniele de Souza Silva</td><td class="c">F40-49</td><td class="c">24:53</td></tr>
+<tr class=""><td class="c">4º</td><td class="c">89</td><td class="res-name">Yara Talita Camilo de Moura Pacheco</td><td class="c">F30-39</td><td class="c">26:42</td></tr>
+<tr class=""><td class="c">5º</td><td class="c">83</td><td class="res-name">Tassia Nogueira Santos da Silva</td><td class="c">F40-49</td><td class="c">27:08</td></tr>
+<tr class=""><td class="c">6º</td><td class="c">76</td><td class="res-name">Roberta da Silva Souza</td><td class="c">F30-39</td><td class="c">27:15</td></tr>
+<tr class=""><td class="c">7º</td><td class="c">129</td><td class="res-name">Luciane de Paula Mendes Silva</td><td class="c">F20-29</td><td class="c">28:14</td></tr>
+<tr class=""><td class="c">8º</td><td class="c">94</td><td class="res-name">Neide Aparecida Silva Guterres</td><td class="c">F50-59</td><td class="c">29:53</td></tr>
+<tr class=""><td class="c">9º</td><td class="c">4</td><td class="res-name">Ana Alacoque Arrais</td><td class="c">F50-59</td><td class="c">30:17</td></tr>
+<tr class=""><td class="c">10º</td><td class="c">28</td><td class="res-name">Fernanda Mattos Gonçalves</td><td class="c">F40-49</td><td class="c">31:04</td></tr>
+<tr class=""><td class="c">11º</td><td class="c">127</td><td class="res-name">Julia de Almeida</td><td class="c">F20-29</td><td class="c">31:12</td></tr>
+<tr class=""><td class="c">12º</td><td class="c">32</td><td class="res-name">Gabrielle da Silva Cunha</td><td class="c">F20-29</td><td class="c">31:41</td></tr>
+<tr class=""><td class="c">13º</td><td class="c">3</td><td class="res-name">Aline Dias Mol</td><td class="c">F40-49</td><td class="c">32:00</td></tr>
+<tr class=""><td class="c">14º</td><td class="c">53</td><td class="res-name">Lidia Romao de Moraes</td><td class="c">F60-99</td><td class="c">32:26</td></tr>
+<tr class=""><td class="c">15º</td><td class="c">24</td><td class="res-name">Fabiana Rocha Batista Arouca</td><td class="c">F40-49</td><td class="c">32:30</td></tr>
+<tr class=""><td class="c">16º</td><td class="c">59</td><td class="res-name">Marcelle Rangel Oliveira</td><td class="c">F30-39</td><td class="c">32:48</td></tr>
+<tr class=""><td class="c">17º</td><td class="c">72</td><td class="res-name">Priscilla de Sousa Gama Barros</td><td class="c">F30-39</td><td class="c">32:57</td></tr>
+<tr class=""><td class="c">18º</td><td class="c">135</td><td class="res-name">Maria da Penha Dias</td><td class="c">F60-99</td><td class="c">33:24</td></tr>
+<tr class=""><td class="c">19º</td><td class="c">10</td><td class="res-name">Bruna Sturião Pereira</td><td class="c">F40-49</td><td class="c">34:25</td></tr>
+<tr class=""><td class="c">20º</td><td class="c">125</td><td class="res-name">Victoria de Oliveira Ramos</td><td class="c">F20-29</td><td class="c">34:27</td></tr>
+<tr class=""><td class="c">21º</td><td class="c">86</td><td class="res-name">Vanessa Chaves</td><td class="c">F40-49</td><td class="c">35:16</td></tr>
+<tr class=""><td class="c">22º</td><td class="c">47</td><td class="res-name">Karina Batista Bretas Amorim</td><td class="c">F30-39</td><td class="c">35:45</td></tr>
+<tr class=""><td class="c">23º</td><td class="c">88</td><td class="res-name">Viviane Afonso de Sousa</td><td class="c">F40-49</td><td class="c">35:49</td></tr>
+<tr class=""><td class="c">24º</td><td class="c">128</td><td class="res-name">Dayane Pereira da Silva Ventura</td><td class="c">F30-39</td><td class="c">35:49</td></tr>
+<tr class=""><td class="c">25º</td><td class="c">112</td><td class="res-name">Taina Pereira Lobo</td><td class="c">F20-29</td><td class="c">35:50</td></tr>
+<tr class=""><td class="c">26º</td><td class="c">64</td><td class="res-name">Maria Eduarda Pereira Lopes</td><td class="c">F20-29</td><td class="c">35:54</td></tr>
+<tr class=""><td class="c">27º</td><td class="c">36</td><td class="res-name">Ivanice dos Santos Pereira</td><td class="c">F40-49</td><td class="c">35:59</td></tr>
+<tr class=""><td class="c">28º</td><td class="c">65</td><td class="res-name">Maria Luzeneide Alves de Brito</td><td class="c">F50-59</td><td class="c">36:01</td></tr>
+<tr class=""><td class="c">29º</td><td class="c">84</td><td class="res-name">Thays Constancio Pereira</td><td class="c">F20-29</td><td class="c">36:13</td></tr>
+<tr class=""><td class="c">30º</td><td class="c">79</td><td class="res-name">Silvia Gomes Costa de Oliveira</td><td class="c">F40-49</td><td class="c">36:34</td></tr>
+<tr class=""><td class="c">31º</td><td class="c">110</td><td class="res-name">Fernanda de Souza Santos Araújo</td><td class="c">F40-49</td><td class="c">36:38</td></tr>
+<tr class=""><td class="c">32º</td><td class="c">25</td><td class="res-name">Fabiane Valente do Amaral</td><td class="c">F50-59</td><td class="c">37:16</td></tr>
+<tr class=""><td class="c">33º</td><td class="c">15</td><td class="res-name">Claudia Maria da Silva Fernandes de Carvalho</td><td class="c">F0-19</td><td class="c">37:44</td></tr>
+<tr class=""><td class="c">34º</td><td class="c">60</td><td class="res-name">Marcilene Coimbra Macedo</td><td class="c">F30-39</td><td class="c">37:46</td></tr>
+<tr class=""><td class="c">35º</td><td class="c">103</td><td class="res-name">Aquila Maria Ribeiro Francisco Dias</td><td class="c">F40-49</td><td class="c">38:12</td></tr>
+<tr class=""><td class="c">36º</td><td class="c">17</td><td class="res-name">Daiany Faria dos Santos</td><td class="c">F30-39</td><td class="c">38:37</td></tr>
+<tr class=""><td class="c">37º</td><td class="c">34</td><td class="res-name">Ingrid Damasceno Maciel da Silva Silva</td><td class="c">F30-39</td><td class="c">38:39</td></tr>
+<tr class=""><td class="c">38º</td><td class="c">5</td><td class="res-name">Ana Maria da Silva Lourenço</td><td class="c">F20-29</td><td class="c">38:42</td></tr>
+<tr class=""><td class="c">39º</td><td class="c">98</td><td class="res-name">Fernanda Nascimento da Silva</td><td class="c">F30-39</td><td class="c">38:44</td></tr>
+<tr class=""><td class="c">40º</td><td class="c">48</td><td class="res-name">Karina dos Santos de Oliveira</td><td class="c">F20-29</td><td class="c">39:18</td></tr>
+<tr class=""><td class="c">41º</td><td class="c">116</td><td class="res-name">Juliana de Macedo</td><td class="c">F30-39</td><td class="c">40:15</td></tr>
+<tr class=""><td class="c">42º</td><td class="c">46</td><td class="res-name">Juliana Rodrigues Pinheiro</td><td class="c">F30-39</td><td class="c">40:28</td></tr>
+<tr class=""><td class="c">43º</td><td class="c">69</td><td class="res-name">Mirian Coimbra</td><td class="c">F20-29</td><td class="c">40:33</td></tr>
+<tr class=""><td class="c">44º</td><td class="c">101</td><td class="res-name">Ione de Oliveira Marinho</td><td class="c">F30-39</td><td class="c">41:01</td></tr>
+<tr class=""><td class="c">45º</td><td class="c">109</td><td class="res-name">Débora Costa</td><td class="c">F20-29</td><td class="c">41:17</td></tr>
+<tr class=""><td class="c">46º</td><td class="c">26</td><td class="res-name">Fernanda da Silva Pinheiro</td><td class="c">F20-29</td><td class="c">41:45</td></tr>
+<tr class=""><td class="c">47º</td><td class="c">75</td><td class="res-name">Renata Alves Porto</td><td class="c">F40-49</td><td class="c">42:04</td></tr>
+<tr class=""><td class="c">48º</td><td class="c">29</td><td class="res-name">Fernanda Ronzani</td><td class="c">F30-39</td><td class="c">42:10</td></tr>
+<tr class=""><td class="c">49º</td><td class="c">45</td><td class="res-name">Joziane Brasil</td><td class="c">F40-49</td><td class="c">42:47</td></tr>
+<tr class=""><td class="c">50º</td><td class="c">107</td><td class="res-name">Aline Pereira Siqueira</td><td class="c">F30-39</td><td class="c">43:22</td></tr>
+<tr class=""><td class="c">51º</td><td class="c">106</td><td class="res-name">Adriana P Siqueira</td><td class="c">F30-39</td><td class="c">43:22</td></tr>
+<tr class=""><td class="c">52º</td><td class="c">80</td><td class="res-name">Suellen Mendonça da Cunha</td><td class="c">F30-39</td><td class="c">44:04</td></tr>
+<tr class=""><td class="c">53º</td><td class="c">96</td><td class="res-name">Mirian Pedro dos Santos</td><td class="c">F50-59</td><td class="c">45:39</td></tr>
+<tr class=""><td class="c">54º</td><td class="c">27</td><td class="res-name">Fernanda de Souza Alcantara</td><td class="c">F30-39</td><td class="c">45:53</td></tr>
+<tr class=""><td class="c">55º</td><td class="c">38</td><td class="res-name">Jéssica Almeida</td><td class="c">F30-39</td><td class="c">45:53</td></tr>
+<tr class=""><td class="c">56º</td><td class="c">90</td><td class="res-name">Yasmim Ferreira Lima</td><td class="c">F30-39</td><td class="c">46:06</td></tr>
+<tr class=""><td class="c">57º</td><td class="c">118</td><td class="res-name">Marceli Leal de Carvalho Silveira</td><td class="c">F40-49</td><td class="c">46:17</td></tr>
+<tr class=""><td class="c">58º</td><td class="c">52</td><td class="res-name">Leticia Fernandes Sampaio</td><td class="c">F20-29</td><td class="c">46:37</td></tr>
+<tr class=""><td class="c">59º</td><td class="c">74</td><td class="res-name">Raquel de Souza Silva</td><td class="c">F30-39</td><td class="c">49:59</td></tr>
+<tr class=""><td class="c">60º</td><td class="c">92</td><td class="res-name">Rosemeri Teixeira de Melo</td><td class="c">F60-99</td><td class="c">50:33</td></tr>
+<tr class=""><td class="c">61º</td><td class="c">91</td><td class="res-name">Zenilma Barreto</td><td class="c">F60-99</td><td class="c">50:44</td></tr>
+<tr class=""><td class="c">62º</td><td class="c">71</td><td class="res-name">Priscila Nascimento Fernandes</td><td class="c">F40-49</td><td class="c">50:56</td></tr>
+<tr class=""><td class="c">63º</td><td class="c">81</td><td class="res-name">Sulamita Cp Barros</td><td class="c">F50-59</td><td class="c">51:23</td></tr>
+<tr class=""><td class="c">64º</td><td class="c">123</td><td class="res-name">Kely de Oliveira Miranda</td><td class="c">F40-49</td><td class="c">51:28</td></tr>
+<tr class=""><td class="c">65º</td><td class="c">67</td><td class="res-name">Mariceia Norival Ferreira</td><td class="c">F40-49</td><td class="c">52:25</td></tr>
+<tr class=""><td class="c">66º</td><td class="c">7</td><td class="res-name">Andréa Terezinha da Costa</td><td class="c">F50-59</td><td class="c">53:03</td></tr>
+<tr class=""><td class="c">67º</td><td class="c">6</td><td class="res-name">Ana Paula Chaves dos Santos Neo</td><td class="c">F40-49</td><td class="c">56:33</td></tr>
+<tr class=""><td class="c">68º</td><td class="c">140</td><td class="res-name">Ana Cristina</td><td class="c">F50-59</td><td class="c">57:15</td></tr>
+<tr class=""><td class="c">69º</td><td class="c">68</td><td class="res-name">Michella Christian Teixeira de Souza Prudêncio</td><td class="c">F50-59</td><td class="c">58:04</td></tr>
+<tr class=""><td class="c">70º</td><td class="c">95</td><td class="res-name">Elizete de Costa Moraes</td><td class="c">F50-59</td><td class="c">58:10</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-masc">
+        <div class="table-scroll">
+        <table class="full-table">
+          <thead><tr><th class="c">Pos.</th><th class="c">Nº</th><th>Nome</th><th class="c">Cat.</th><th class="c">Tempo</th></tr></thead>
+          <tbody>
+<tr class="pos-1"><td class="c">1º</td><td class="c">43</td><td class="res-name">Jonath Carvalho Silva</td><td class="c">M30-39</td><td class="c">20:01</td></tr>
+<tr class="pos-2"><td class="c">2º</td><td class="c">51</td><td class="res-name">Leandro dos Santos Coelho</td><td class="c">M40-49</td><td class="c">21:21</td></tr>
+<tr class="pos-3"><td class="c">3º</td><td class="c">111</td><td class="res-name">Fernando dos Santos Barbosa</td><td class="c">M20-29</td><td class="c">21:21</td></tr>
+<tr class=""><td class="c">4º</td><td class="c">137</td><td class="res-name">Agberto Nunes da Costa</td><td class="c">M40-49</td><td class="c">21:33</td></tr>
+<tr class=""><td class="c">5º</td><td class="c">12</td><td class="res-name">Caio Eduardo Oliveira Moreira</td><td class="c">M20-29</td><td class="c">22:23</td></tr>
+<tr class=""><td class="c">6º</td><td class="c">121</td><td class="res-name">Rodolpho Goncalves de Oliveira</td><td class="c">M30-39</td><td class="c">22:25</td></tr>
+<tr class=""><td class="c">7º</td><td class="c">105</td><td class="res-name">Anderson Cardoso de Vasconcelos</td><td class="c">M50-59</td><td class="c">22:49</td></tr>
+<tr class=""><td class="c">8º</td><td class="c">31</td><td class="res-name">Gabriel da Silva Lima</td><td class="c">M20-29</td><td class="c">23:38</td></tr>
+<tr class=""><td class="c">9º</td><td class="c">62</td><td class="res-name">Marcos Pinheiro</td><td class="c">M30-39</td><td class="c">23:47</td></tr>
+<tr class=""><td class="c">10º</td><td class="c">165</td><td class="res-name">Joao Fernando Menezes</td><td class="c">M30-39</td><td class="c">24:56</td></tr>
+<tr class=""><td class="c">11º</td><td class="c">41</td><td class="res-name">João Victor Pereira dos Santos</td><td class="c">M30-39</td><td class="c">24:59</td></tr>
+<tr class=""><td class="c">12º</td><td class="c">93</td><td class="res-name">Felipe Matheus Lopes de Oliveira</td><td class="c">M20-29</td><td class="c">25:01</td></tr>
+<tr class=""><td class="c">13º</td><td class="c">49</td><td class="res-name">Guilherme Henrique da Silva Barbosa</td><td class="c">M20-29</td><td class="c">25:01</td></tr>
+<tr class=""><td class="c">14º</td><td class="c">42</td><td class="res-name">Joaquim Braz de Souza</td><td class="c">M60-99</td><td class="c">25:03</td></tr>
+<tr class=""><td class="c">15º</td><td class="c">70</td><td class="res-name">Paulo Ricardo</td><td class="c">M30-39</td><td class="c">25:48</td></tr>
+<tr class=""><td class="c">16º</td><td class="c">138</td><td class="res-name">João Guilherme Afonso de Sousa</td><td class="c">M0-19</td><td class="c">27:15</td></tr>
+<tr class=""><td class="c">17º</td><td class="c">97</td><td class="res-name">Carlos Alberto do Nascimento</td><td class="c">M50-59</td><td class="c">27:59</td></tr>
+<tr class=""><td class="c">18º</td><td class="c">120</td><td class="res-name">Robson Nascimento</td><td class="c">M40-49</td><td class="c">28:14</td></tr>
+<tr class=""><td class="c">19º</td><td class="c">61</td><td class="res-name">Marcos Paulo Ferreira Soares Júnior</td><td class="c">M30-39</td><td class="c">28:21</td></tr>
+<tr class=""><td class="c">20º</td><td class="c">87</td><td class="res-name">Vinicius Ferreira Maia</td><td class="c">M20-29</td><td class="c">29:05</td></tr>
+<tr class=""><td class="c">21º</td><td class="c">40</td><td class="res-name">João Victor das Dores Santos</td><td class="c">M20-29</td><td class="c">29:50</td></tr>
+<tr class=""><td class="c">22º</td><td class="c">14</td><td class="res-name">Cauã Rocha</td><td class="c">M20-29</td><td class="c">29:57</td></tr>
+<tr class=""><td class="c">23º</td><td class="c">124</td><td class="res-name">Gabriel dos Santos Silva</td><td class="c">M20-29</td><td class="c">30:40</td></tr>
+<tr class=""><td class="c">24º</td><td class="c">63</td><td class="res-name">Marcos Vinicius Chaves dos Santos</td><td class="c">M40-49</td><td class="c">30:54</td></tr>
+<tr class=""><td class="c">25º</td><td class="c">85</td><td class="res-name">Tiago Sampaio de Oliveira</td><td class="c">M30-39</td><td class="c">30:55</td></tr>
+<tr class=""><td class="c">26º</td><td class="c">126</td><td class="res-name">Gabriel da Conceição Araujo</td><td class="c">M20-29</td><td class="c">31:14</td></tr>
+<tr class=""><td class="c">27º</td><td class="c">33</td><td class="res-name">Glauber Ribeiro Junior</td><td class="c">M20-29</td><td class="c">31:37</td></tr>
+<tr class=""><td class="c">28º</td><td class="c">13</td><td class="res-name">Carlos Magalhães</td><td class="c">M20-29</td><td class="c">31:42</td></tr>
+<tr class=""><td class="c">29º</td><td class="c">8</td><td class="res-name">Augusto Cesar Cabral Junior</td><td class="c">M30-39</td><td class="c">31:48</td></tr>
+<tr class=""><td class="c">30º</td><td class="c">44</td><td class="res-name">Jorge Luiz Marques de Souza</td><td class="c">M50-59</td><td class="c">32:10</td></tr>
+<tr class=""><td class="c">31º</td><td class="c">122</td><td class="res-name">Victor Hugo Melo de Souza</td><td class="c">M20-29</td><td class="c">32:22</td></tr>
+<tr class=""><td class="c">32º</td><td class="c">73</td><td class="res-name">Rafael P. Amorim</td><td class="c">M30-39</td><td class="c">32:30</td></tr>
+<tr class=""><td class="c">33º</td><td class="c">54</td><td class="res-name">Lucas dos Santos de Oliveira</td><td class="c">M20-29</td><td class="c">32:31</td></tr>
+<tr class=""><td class="c">34º</td><td class="c">82</td><td class="res-name">Sulivan Alves da Silva</td><td class="c">M30-39</td><td class="c">32:52</td></tr>
+<tr class=""><td class="c">35º</td><td class="c">113</td><td class="res-name">Gilson José de Azevedo</td><td class="c">M60-99</td><td class="c">32:59</td></tr>
+<tr class=""><td class="c">36º</td><td class="c">115</td><td class="res-name">Joao Helio</td><td class="c">M0-19</td><td class="c">33:54</td></tr>
+<tr class=""><td class="c">37º</td><td class="c">114</td><td class="res-name">Hugo Renan Martins de Souza</td><td class="c">M40-49</td><td class="c">33:55</td></tr>
+<tr class=""><td class="c">38º</td><td class="c">163</td><td class="res-name">Jose Luiz da Silva Santos Ue</td><td class="c">M30-39</td><td class="c">35:25</td></tr>
+<tr class=""><td class="c">39º</td><td class="c">11</td><td class="res-name">Bruno de Souza Soares</td><td class="c">M40-49</td><td class="c">36:18</td></tr>
+<tr class=""><td class="c">40º</td><td class="c">35</td><td class="res-name">Iuri Chaves dos Santos Néo</td><td class="c">M0-19</td><td class="c">37:23</td></tr>
+<tr class=""><td class="c">41º</td><td class="c">20</td><td class="res-name">Davi Mendonça Andrade</td><td class="c">M40-49</td><td class="c">37:34</td></tr>
+<tr class=""><td class="c">42º</td><td class="c">102</td><td class="res-name">Pablo dos Santos Figueira</td><td class="c">M40-49</td><td class="c">40:28</td></tr>
+<tr class=""><td class="c">43º</td><td class="c">55</td><td class="res-name">Lucas Pereira</td><td class="c">M20-29</td><td class="c">41:15</td></tr>
+<tr class=""><td class="c">44º</td><td class="c">1</td><td class="res-name">Alexander Silva</td><td class="c">M40-49</td><td class="c">41:24</td></tr>
+<tr class=""><td class="c">45º</td><td class="c">23</td><td class="res-name">Ewerton Albuquerque</td><td class="c">M30-39</td><td class="c">41:43</td></tr>
+<tr class=""><td class="c">46º</td><td class="c">134</td><td class="res-name">Ubirajara Ramos Barenco</td><td class="c">M50-59</td><td class="c">44:48</td></tr>
+<tr class=""><td class="c">47º</td><td class="c">57</td><td class="res-name">Luiz Henrique Xavier Barros</td><td class="c">M50-59</td><td class="c">45:43</td></tr>
+<tr class=""><td class="c">48º</td><td class="c">30</td><td class="res-name">Fernando Silva de Oliveira</td><td class="c">M40-49</td><td class="c">53:05</td></tr>
+<tr class=""><td class="c">49º</td><td class="c">164</td><td class="res-name">Hugo de Souza Araujo</td><td class="c">M0-19</td><td class="c">53:43</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="tab-panel" id="panel-cam">
+        <div class="table-scroll">
+        <table class="full-table">
+          <thead><tr><th class="c">Pos. (sexo)</th><th class="c">Nº</th><th>Nome</th><th class="c">Cat.</th><th class="c">Tempo</th></tr></thead>
+          <tbody>
+<tr class=""><td class="c">1º</td><td class="c">146</td><td class="res-name">Cleide Gomes</td><td class="c">F60-99</td><td class="c">36:48</td></tr>
+<tr class=""><td class="c">2º</td><td class="c">147</td><td class="res-name">Elza Alves da Silva</td><td class="c">F60-99</td><td class="c">37:53</td></tr>
+<tr class=""><td class="c">3º</td><td class="c">130</td><td class="res-name">Alexis Wielunski</td><td class="c">F0-19</td><td class="c">44:02</td></tr>
+<tr class=""><td class="c">1º</td><td class="c">131</td><td class="res-name">Pedro Paulo Viegas de Sá</td><td class="c">M0-19</td><td class="c">44:07</td></tr>
+<tr class=""><td class="c">4º</td><td class="c">139</td><td class="res-name">Claudia Benedita</td><td class="c">F50-59</td><td class="c">49:59</td></tr>
+<tr class=""><td class="c">5º</td><td class="c">142</td><td class="res-name">Ana Paula da Costa Melo de Oliveira</td><td class="c">F50-59</td><td class="c">50:22</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">Resultados oficiais · apuração <span class="b">apuracaodetempos.com.br</span> · 022<span class="b">RUNNERS</span></div>
+</main>
+
+<script type="application/json" id="atletas">[{"n":106,"nm":"Adriana P Siqueira","d":"5KM","s":"F","p":51,"fx":"F30-39","t":"43:22"},{"n":137,"nm":"Agberto Nunes da Costa","d":"5KM","s":"M","p":4,"fx":"M40-49","t":"21:33"},{"n":1,"nm":"Alexander Silva","d":"5KM","s":"M","p":44,"fx":"M40-49","t":"41:24"},{"n":130,"nm":"Alexis Wielunski","d":"CAMINHADA","s":"F","p":3,"fx":"F0-19","t":"44:02"},{"n":3,"nm":"Aline Dias Mol","d":"5KM","s":"F","p":13,"fx":"F40-49","t":"32:00"},{"n":107,"nm":"Aline Pereira Siqueira","d":"5KM","s":"F","p":50,"fx":"F30-39","t":"43:22"},{"n":4,"nm":"Ana Alacoque Arrais","d":"5KM","s":"F","p":9,"fx":"F50-59","t":"30:17"},{"n":140,"nm":"Ana Cristina","d":"5KM","s":"F","p":68,"fx":"F50-59","t":"57:15"},{"n":5,"nm":"Ana Maria da Silva Lourenço","d":"5KM","s":"F","p":38,"fx":"F20-29","t":"38:42"},{"n":6,"nm":"Ana Paula Chaves dos Santos Neo","d":"5KM","s":"F","p":67,"fx":"F40-49","t":"56:33"},{"n":142,"nm":"Ana Paula da Costa Melo de Oliveira","d":"CAMINHADA","s":"F","p":5,"fx":"F50-59","t":"50:22"},{"n":105,"nm":"Anderson Cardoso de Vasconcelos","d":"5KM","s":"M","p":7,"fx":"M50-59","t":"22:49"},{"n":7,"nm":"Andréa Terezinha da Costa","d":"5KM","s":"F","p":66,"fx":"F50-59","t":"53:03"},{"n":103,"nm":"Aquila Maria Ribeiro Francisco Dias","d":"5KM","s":"F","p":35,"fx":"F40-49","t":"38:12"},{"n":8,"nm":"Augusto Cesar Cabral Junior","d":"5KM","s":"M","p":29,"fx":"M30-39","t":"31:48"},{"n":10,"nm":"Bruna Sturião Pereira","d":"5KM","s":"F","p":19,"fx":"F40-49","t":"34:25"},{"n":11,"nm":"Bruno de Souza Soares","d":"5KM","s":"M","p":39,"fx":"M40-49","t":"36:18"},{"n":12,"nm":"Caio Eduardo Oliveira Moreira","d":"5KM","s":"M","p":5,"fx":"M20-29","t":"22:23"},{"n":97,"nm":"Carlos Alberto do Nascimento","d":"5KM","s":"M","p":17,"fx":"M50-59","t":"27:59"},{"n":13,"nm":"Carlos Magalhães","d":"5KM","s":"M","p":28,"fx":"M20-29","t":"31:42"},{"n":14,"nm":"Cauã Rocha","d":"5KM","s":"M","p":22,"fx":"M20-29","t":"29:57"},{"n":139,"nm":"Claudia Benedita","d":"CAMINHADA","s":"F","p":4,"fx":"F50-59","t":"49:59"},{"n":15,"nm":"Claudia Maria da Silva Fernandes de Carvalho","d":"5KM","s":"F","p":33,"fx":"F0-19","t":"37:44"},{"n":146,"nm":"Cleide Gomes","d":"CAMINHADA","s":"F","p":1,"fx":"F60-99","t":"36:48"},{"n":17,"nm":"Daiany Faria dos Santos","d":"5KM","s":"F","p":36,"fx":"F30-39","t":"38:37"},{"n":108,"nm":"Daniele de Souza Silva","d":"5KM","s":"F","p":3,"fx":"F40-49","t":"24:53"},{"n":20,"nm":"Davi Mendonça Andrade","d":"5KM","s":"M","p":41,"fx":"M40-49","t":"37:34"},{"n":128,"nm":"Dayane Pereira da Silva Ventura","d":"5KM","s":"F","p":24,"fx":"F30-39","t":"35:49"},{"n":109,"nm":"Débora Costa","d":"5KM","s":"F","p":45,"fx":"F20-29","t":"41:17"},{"n":95,"nm":"Elizete de Costa Moraes","d":"5KM","s":"F","p":70,"fx":"F50-59","t":"58:10"},{"n":147,"nm":"Elza Alves da Silva","d":"CAMINHADA","s":"F","p":2,"fx":"F60-99","t":"37:53"},{"n":23,"nm":"Ewerton Albuquerque","d":"5KM","s":"M","p":45,"fx":"M30-39","t":"41:43"},{"n":24,"nm":"Fabiana Rocha Batista Arouca","d":"5KM","s":"F","p":15,"fx":"F40-49","t":"32:30"},{"n":25,"nm":"Fabiane Valente do Amaral","d":"5KM","s":"F","p":32,"fx":"F50-59","t":"37:16"},{"n":93,"nm":"Felipe Matheus Lopes de Oliveira","d":"5KM","s":"M","p":12,"fx":"M20-29","t":"25:01"},{"n":28,"nm":"Fernanda Mattos Gonçalves","d":"5KM","s":"F","p":10,"fx":"F40-49","t":"31:04"},{"n":98,"nm":"Fernanda Nascimento da Silva","d":"5KM","s":"F","p":39,"fx":"F30-39","t":"38:44"},{"n":29,"nm":"Fernanda Ronzani","d":"5KM","s":"F","p":48,"fx":"F30-39","t":"42:10"},{"n":26,"nm":"Fernanda da Silva Pinheiro","d":"5KM","s":"F","p":46,"fx":"F20-29","t":"41:45"},{"n":27,"nm":"Fernanda de Souza Alcantara","d":"5KM","s":"F","p":54,"fx":"F30-39","t":"45:53"},{"n":110,"nm":"Fernanda de Souza Santos Araújo","d":"5KM","s":"F","p":31,"fx":"F40-49","t":"36:38"},{"n":30,"nm":"Fernando Silva de Oliveira","d":"5KM","s":"M","p":48,"fx":"M40-49","t":"53:05"},{"n":111,"nm":"Fernando dos Santos Barbosa","d":"5KM","s":"M","p":3,"fx":"M20-29","t":"21:21"},{"n":126,"nm":"Gabriel da Conceição Araujo","d":"5KM","s":"M","p":26,"fx":"M20-29","t":"31:14"},{"n":31,"nm":"Gabriel da Silva Lima","d":"5KM","s":"M","p":8,"fx":"M20-29","t":"23:38"},{"n":124,"nm":"Gabriel dos Santos Silva","d":"5KM","s":"M","p":23,"fx":"M20-29","t":"30:40"},{"n":32,"nm":"Gabrielle da Silva Cunha","d":"5KM","s":"F","p":12,"fx":"F20-29","t":"31:41"},{"n":113,"nm":"Gilson José de Azevedo","d":"5KM","s":"M","p":35,"fx":"M60-99","t":"32:59"},{"n":33,"nm":"Glauber Ribeiro Junior","d":"5KM","s":"M","p":27,"fx":"M20-29","t":"31:37"},{"n":49,"nm":"Guilherme Henrique da Silva Barbosa","d":"5KM","s":"M","p":13,"fx":"M20-29","t":"25:01"},{"n":114,"nm":"Hugo Renan Martins de Souza","d":"5KM","s":"M","p":37,"fx":"M40-49","t":"33:55"},{"n":164,"nm":"Hugo de Souza Araujo","d":"5KM","s":"M","p":49,"fx":"M0-19","t":"53:43"},{"n":34,"nm":"Ingrid Damasceno Maciel da Silva Silva","d":"5KM","s":"F","p":37,"fx":"F30-39","t":"38:39"},{"n":101,"nm":"Ione de Oliveira Marinho","d":"5KM","s":"F","p":44,"fx":"F30-39","t":"41:01"},{"n":35,"nm":"Iuri Chaves dos Santos Néo","d":"5KM","s":"M","p":40,"fx":"M0-19","t":"37:23"},{"n":36,"nm":"Ivanice dos Santos Pereira","d":"5KM","s":"F","p":27,"fx":"F40-49","t":"35:59"},{"n":165,"nm":"Joao Fernando Menezes","d":"5KM","s":"M","p":10,"fx":"M30-39","t":"24:56"},{"n":115,"nm":"Joao Helio","d":"5KM","s":"M","p":36,"fx":"M0-19","t":"33:54"},{"n":42,"nm":"Joaquim Braz de Souza","d":"5KM","s":"M","p":14,"fx":"M60-99","t":"25:03"},{"n":43,"nm":"Jonath Carvalho Silva","d":"5KM","s":"M","p":1,"fx":"M30-39","t":"20:01"},{"n":44,"nm":"Jorge Luiz Marques de Souza","d":"5KM","s":"M","p":30,"fx":"M50-59","t":"32:10"},{"n":163,"nm":"Jose Luiz da Silva Santos Ue","d":"5KM","s":"M","p":38,"fx":"M30-39","t":"35:25"},{"n":45,"nm":"Joziane Brasil","d":"5KM","s":"F","p":49,"fx":"F40-49","t":"42:47"},{"n":138,"nm":"João Guilherme Afonso de Sousa","d":"5KM","s":"M","p":16,"fx":"M0-19","t":"27:15"},{"n":41,"nm":"João Victor Pereira dos Santos","d":"5KM","s":"M","p":11,"fx":"M30-39","t":"24:59"},{"n":40,"nm":"João Victor das Dores Santos","d":"5KM","s":"M","p":21,"fx":"M20-29","t":"29:50"},{"n":127,"nm":"Julia de Almeida","d":"5KM","s":"F","p":11,"fx":"F20-29","t":"31:12"},{"n":46,"nm":"Juliana Rodrigues Pinheiro","d":"5KM","s":"F","p":42,"fx":"F30-39","t":"40:28"},{"n":116,"nm":"Juliana de Macedo","d":"5KM","s":"F","p":41,"fx":"F30-39","t":"40:15"},{"n":38,"nm":"Jéssica Almeida","d":"5KM","s":"F","p":55,"fx":"F30-39","t":"45:53"},{"n":47,"nm":"Karina Batista Bretas Amorim","d":"5KM","s":"F","p":22,"fx":"F30-39","t":"35:45"},{"n":48,"nm":"Karina dos Santos de Oliveira","d":"5KM","s":"F","p":40,"fx":"F20-29","t":"39:18"},{"n":117,"nm":"Kariny Guimarães da Silva","d":"5KM","s":"F","p":2,"fx":"F30-39","t":"24:09"},{"n":123,"nm":"Kely de Oliveira Miranda","d":"5KM","s":"F","p":64,"fx":"F40-49","t":"51:28"},{"n":51,"nm":"Leandro dos Santos Coelho","d":"5KM","s":"M","p":2,"fx":"M40-49","t":"21:21"},{"n":52,"nm":"Leticia Fernandes Sampaio","d":"5KM","s":"F","p":58,"fx":"F20-29","t":"46:37"},{"n":53,"nm":"Lidia Romao de Moraes","d":"5KM","s":"F","p":14,"fx":"F60-99","t":"32:26"},{"n":55,"nm":"Lucas Pereira","d":"5KM","s":"M","p":43,"fx":"M20-29","t":"41:15"},{"n":54,"nm":"Lucas dos Santos de Oliveira","d":"5KM","s":"M","p":33,"fx":"M20-29","t":"32:31"},{"n":129,"nm":"Luciane de Paula Mendes Silva","d":"5KM","s":"F","p":7,"fx":"F20-29","t":"28:14"},{"n":57,"nm":"Luiz Henrique Xavier Barros","d":"5KM","s":"M","p":47,"fx":"M50-59","t":"45:43"},{"n":58,"nm":"Magnolia","d":"5KM","s":"F","p":1,"fx":"F40-49","t":"23:13"},{"n":118,"nm":"Marceli Leal de Carvalho Silveira","d":"5KM","s":"F","p":57,"fx":"F40-49","t":"46:17"},{"n":59,"nm":"Marcelle Rangel Oliveira","d":"5KM","s":"F","p":16,"fx":"F30-39","t":"32:48"},{"n":60,"nm":"Marcilene Coimbra Macedo","d":"5KM","s":"F","p":34,"fx":"F30-39","t":"37:46"},{"n":61,"nm":"Marcos Paulo Ferreira Soares Júnior","d":"5KM","s":"M","p":19,"fx":"M30-39","t":"28:21"},{"n":62,"nm":"Marcos Pinheiro","d":"5KM","s":"M","p":9,"fx":"M30-39","t":"23:47"},{"n":63,"nm":"Marcos Vinicius Chaves dos Santos","d":"5KM","s":"M","p":24,"fx":"M40-49","t":"30:54"},{"n":64,"nm":"Maria Eduarda Pereira Lopes","d":"5KM","s":"F","p":26,"fx":"F20-29","t":"35:54"},{"n":65,"nm":"Maria Luzeneide Alves de Brito","d":"5KM","s":"F","p":28,"fx":"F50-59","t":"36:01"},{"n":135,"nm":"Maria da Penha Dias","d":"5KM","s":"F","p":18,"fx":"F60-99","t":"33:24"},{"n":67,"nm":"Mariceia Norival Ferreira","d":"5KM","s":"F","p":65,"fx":"F40-49","t":"52:25"},{"n":68,"nm":"Michella Christian Teixeira de Souza Prudêncio","d":"5KM","s":"F","p":69,"fx":"F50-59","t":"58:04"},{"n":69,"nm":"Mirian Coimbra","d":"5KM","s":"F","p":43,"fx":"F20-29","t":"40:33"},{"n":96,"nm":"Mirian Pedro dos Santos","d":"5KM","s":"F","p":53,"fx":"F50-59","t":"45:39"},{"n":94,"nm":"Neide Aparecida Silva Guterres","d":"5KM","s":"F","p":8,"fx":"F50-59","t":"29:53"},{"n":102,"nm":"Pablo dos Santos Figueira","d":"5KM","s":"M","p":42,"fx":"M40-49","t":"40:28"},{"n":70,"nm":"Paulo Ricardo","d":"5KM","s":"M","p":15,"fx":"M30-39","t":"25:48"},{"n":131,"nm":"Pedro Paulo Viegas de Sá","d":"CAMINHADA","s":"M","p":1,"fx":"M0-19","t":"44:07"},{"n":71,"nm":"Priscila Nascimento Fernandes","d":"5KM","s":"F","p":62,"fx":"F40-49","t":"50:56"},{"n":72,"nm":"Priscilla de Sousa Gama Barros","d":"5KM","s":"F","p":17,"fx":"F30-39","t":"32:57"},{"n":73,"nm":"Rafael P. Amorim","d":"5KM","s":"M","p":32,"fx":"M30-39","t":"32:30"},{"n":74,"nm":"Raquel de Souza Silva","d":"5KM","s":"F","p":59,"fx":"F30-39","t":"49:59"},{"n":75,"nm":"Renata Alves Porto","d":"5KM","s":"F","p":47,"fx":"F40-49","t":"42:04"},{"n":76,"nm":"Roberta da Silva Souza","d":"5KM","s":"F","p":6,"fx":"F30-39","t":"27:15"},{"n":120,"nm":"Robson Nascimento","d":"5KM","s":"M","p":18,"fx":"M40-49","t":"28:14"},{"n":121,"nm":"Rodolpho Goncalves de Oliveira","d":"5KM","s":"M","p":6,"fx":"M30-39","t":"22:25"},{"n":92,"nm":"Rosemeri Teixeira de Melo","d":"5KM","s":"F","p":60,"fx":"F60-99","t":"50:33"},{"n":79,"nm":"Silvia Gomes Costa de Oliveira","d":"5KM","s":"F","p":30,"fx":"F40-49","t":"36:34"},{"n":80,"nm":"Suellen Mendonça da Cunha","d":"5KM","s":"F","p":52,"fx":"F30-39","t":"44:04"},{"n":81,"nm":"Sulamita Cp Barros","d":"5KM","s":"F","p":63,"fx":"F50-59","t":"51:23"},{"n":82,"nm":"Sulivan Alves da Silva","d":"5KM","s":"M","p":34,"fx":"M30-39","t":"32:52"},{"n":112,"nm":"Taina Pereira Lobo","d":"5KM","s":"F","p":25,"fx":"F20-29","t":"35:50"},{"n":83,"nm":"Tassia Nogueira Santos da Silva","d":"5KM","s":"F","p":5,"fx":"F40-49","t":"27:08"},{"n":84,"nm":"Thays Constancio Pereira","d":"5KM","s":"F","p":29,"fx":"F20-29","t":"36:13"},{"n":85,"nm":"Tiago Sampaio de Oliveira","d":"5KM","s":"M","p":25,"fx":"M30-39","t":"30:55"},{"n":134,"nm":"Ubirajara Ramos Barenco","d":"5KM","s":"M","p":46,"fx":"M50-59","t":"44:48"},{"n":86,"nm":"Vanessa Chaves","d":"5KM","s":"F","p":21,"fx":"F40-49","t":"35:16"},{"n":122,"nm":"Victor Hugo Melo de Souza","d":"5KM","s":"M","p":31,"fx":"M20-29","t":"32:22"},{"n":125,"nm":"Victoria de Oliveira Ramos","d":"5KM","s":"F","p":20,"fx":"F20-29","t":"34:27"},{"n":87,"nm":"Vinicius Ferreira Maia","d":"5KM","s":"M","p":20,"fx":"M20-29","t":"29:05"},{"n":88,"nm":"Viviane Afonso de Sousa","d":"5KM","s":"F","p":23,"fx":"F40-49","t":"35:49"},{"n":89,"nm":"Yara Talita Camilo de Moura Pacheco","d":"5KM","s":"F","p":4,"fx":"F30-39","t":"26:42"},{"n":90,"nm":"Yasmim Ferreira Lima","d":"5KM","s":"F","p":56,"fx":"F30-39","t":"46:06"},{"n":91,"nm":"Zenilma Barreto","d":"5KM","s":"F","p":61,"fx":"F60-99","t":"50:44"}]</script>
+<script>
+(function(){
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
+var ease = function(t){ return 1 - Math.pow(1 - t, 3); };
+var fmt = function(s){ s = Math.round(s); var h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ':' + String(m).padStart(2,'0') : String(m).padStart(2,'0')) + ':' + String(x).padStart(2,'0'); };
+
+/* Abertura: vídeo só entra quando o arquivo existir */
+var hero = document.getElementById('hero'), vid = document.getElementById('heroVideo');
+if (vid) {
+  vid.addEventListener('loadeddata', function(){ hero.classList.add('has-video'); var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); });
+  vid.addEventListener('error', function(){ vid.remove(); }, true);
+  if (reduce) { vid.removeAttribute('autoplay'); }
+}
+
+/* Rota real: só desenha se o arquivo de percurso existir (lista de [lat,lng]) */
+var rotaSvg = document.getElementById('rota'), rotaPath = null, rotaLen = 0;
+fetch('/resultados/media/forca-total-rota.json', {cache:'no-store'}).then(function(r){
+  if (!r.ok || (r.headers.get('content-type')||'').indexOf('json') < 0) throw 0; return r.json();
+}).then(function(pts){
+  if (!Array.isArray(pts) || pts.length < 2) return;
+  var la = pts.map(function(p){return p[0];}), lo = pts.map(function(p){return p[1];});
+  var a0 = Math.min.apply(0,la), a1 = Math.max.apply(0,la), o0 = Math.min.apply(0,lo), o1 = Math.max.apply(0,lo);
+  var k = Math.cos((a0 + a1) / 2 * Math.PI / 180), w = (o1 - o0) * k || 1e-9, h = (a1 - a0) || 1e-9, s = 100 / Math.max(w, h);
+  var d = pts.map(function(p,i){ return (i ? 'L' : 'M') + ((p[1]-o0)*k*s).toFixed(2) + ' ' + ((a1-p[0])*s).toFixed(2); }).join('');
+  rotaSvg.setAttribute('viewBox', '-4 -4 ' + (w*s+8).toFixed(2) + ' ' + (h*s+8).toFixed(2));
+  rotaPath = rotaSvg.querySelector('path'); rotaPath.setAttribute('d', d);
+  rotaLen = rotaPath.getTotalLength(); rotaPath.style.strokeDasharray = rotaLen;
+  rotaSvg.classList.add('on'); tick();
+}).catch(function(){});
+
+var heroIn = document.querySelector('.hero-in');
+var thread = document.querySelector('.thread'), fill = document.querySelector('.thread-fill');
+var nodes = [].slice.call(document.querySelectorAll('.node'));
+var pods = [].slice.call(document.querySelectorAll('[data-podium]')).map(function(el){
+  return { el: el, cols: [3,2,1].map(function(n){ var c = el.querySelector('.c' + n);
+    var t = c.querySelector('.pt'); return { step: c.querySelector('.step'), medal: c.querySelector('.medal'),
+      info: c.querySelector('.pinfo'), t: t, secs: +t.getAttribute('data-t'), last: -1 }; }) };
+});
+
+function tick(){
+  var vh = window.innerHeight, y = window.pageYOffset;
+  var hp = clamp(y / (vh * 0.8));
+  if (heroIn) { heroIn.style.opacity = 1 - hp * 0.9; heroIn.style.transform = 'translate3d(0,' + (hp * -40) + 'px,0)'; }
+  if (rotaPath) rotaPath.style.strokeDashoffset = rotaLen * (1 - (reduce ? 1 : clamp(0.25 + hp)));
+
+  var tr = thread.getBoundingClientRect(), mark = vh * 0.62;
+  var tp = reduce ? 1 : clamp((mark - tr.top) / tr.height);
+  fill.style.transform = 'scaleY(' + tp.toFixed(4) + ')';
+  for (var i = 0; i < nodes.length; i++) nodes[i].classList.toggle('on', nodes[i].getBoundingClientRect().top < mark);
+
+  for (var j = 0; j < pods.length; j++) {
+    var r = pods[j].el.getBoundingClientRect();
+    var p = reduce ? 1 : clamp((vh * 0.95 - r.top) / (vh * 0.5));
+    pods[j].cols.forEach(function(c, k){
+      var d = k * 0.1;
+      var q = ease(clamp((p - d) / 0.5));
+      c.step.style.transform = 'scaleY(' + (0.04 + 0.96 * q).toFixed(4) + ')';
+      var m = ease(clamp((p - d - 0.1) / 0.4));
+      c.medal.style.transform = 'translate3d(0,' + ((1 - m) * -90).toFixed(1) + 'px,0)';
+      c.medal.style.opacity = m.toFixed(3);
+      var f = clamp((p - d - 0.15) / 0.45);
+      c.info.style.opacity = ease(f).toFixed(3);
+      c.info.style.transform = 'translate3d(0,' + ((1 - ease(f)) * 14).toFixed(1) + 'px,0)';
+      var v = Math.round(c.secs * ease(clamp((p - d - 0.15) / 0.45)));
+      if (v !== c.last) { c.last = v; c.t.textContent = fmt(v); }
+    });
+  }
+}
+var ticking = false;
+function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(function(){ ticking = false; tick(); }); } }
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', onScroll);
+tick();
+
+/* Cartões das categorias aparecem ao chegar na tela */
+var rv = [].slice.call(document.querySelectorAll('.reveal'));
+if ('IntersectionObserver' in window && !reduce) {
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(el){ io.observe(el); });
+} else rv.forEach(function(el){ el.classList.add('in'); });
+
+/* Resultado completo */
+window.toggleFull = function(){
+  var el = document.getElementById('fullResults'), b = document.getElementById('fullToggleBtn');
+  var open = el.classList.toggle('open');
+  b.textContent = open ? 'Ocultar resultado completo' : 'Ver resultado completo';
+  setTimeout(tick, 400);
+};
+window.showTab = function(name){
+  ['fem','masc','cam'].forEach(function(n){
+    document.getElementById('panel-' + n).classList.toggle('active', n === name);
+    document.getElementById('tab-' + n).classList.toggle('active', n === name);
+  });
+  document.getElementById('resSearch').value = ''; filterTable();
+};
+window.filterTable = function(){
+  var q = document.getElementById('resSearch').value.trim().toLowerCase();
+  [].forEach.call(document.querySelectorAll('.tab-panel.active tbody tr'), function(r){
+    r.style.display = r.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none'; });
+};
+
+/* Cartão de compartilhar (gerado no navegador, nada é gravado) */
+var ATL = JSON.parse(document.getElementById('atletas').textContent);
+var norm = function(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); };
+var inp = document.getElementById('cardSearch'), sugs = document.getElementById('cardSugs');
+var out = document.getElementById('cardOut'), cv = document.getElementById('cardCanvas');
+var bDown = document.getElementById('cardDown'), bShare = document.getElementById('cardShare');
+var cur = null, blob = null;
+inp.addEventListener('input', function(){
+  var q = norm(inp.value.trim()); sugs.innerHTML = '';
+  if (q.length < 2) return;
+  ATL.filter(function(a){ return norm(a.nm).indexOf(q) !== -1 || String(a.n) === q; }).slice(0, 8).forEach(function(a){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span></span><small></small>';
+    b.firstChild.textContent = a.nm;
+    b.lastChild.textContent = (a.d === '5KM' ? '5KM' : 'Caminhada') + ' · Nº ' + a.n;
+    b.onclick = function(){ escolher(a); };
+    li.appendChild(b); sugs.appendChild(li);
+  });
+});
+function img(src){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = no; i.src = src; }); }
+var logos = null;
+function getLogos(){ if (!logos) logos = Promise.all([img('/resultados/forca-total-logo.jpeg'), img('/images/logo-022runners.png')]); return logos; }
+function linhas(ctx, txt, max){
+  var ws = txt.split(' '), ls = [], l = '';
+  ws.forEach(function(w){ var t = l ? l + ' ' + w : w; if (ctx.measureText(t).width > max && l) { ls.push(l); l = w; } else l = t; });
+  if (l) ls.push(l); return ls;
+}
+function escolher(a){
+  cur = a; sugs.innerHTML = ''; inp.value = a.nm;
+  getLogos().then(function(L){ desenhar(a, L[0], L[1]); }, function(){ desenhar(a, null, null); });
+}
+function desenhar(a, lf, lr){
+  var W = 1080, H = 1920, c = cv.getContext('2d'), G = '#d4af37', GL = '#f1d98a', F = "'Helvetica Neue',Arial,sans-serif";
+  cv.width = W; cv.height = H;
+  c.fillStyle = '#0a0d13'; c.fillRect(0, 0, W, H);
+  var g = c.createRadialGradient(W/2, 380, 40, W/2, 380, 900); g.addColorStop(0, 'rgba(212,175,55,0.22)'); g.addColorStop(1, 'rgba(212,175,55,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.strokeStyle = 'rgba(212,175,55,0.55)'; c.lineWidth = 3; c.strokeRect(48, 48, W - 96, H - 96);
+  if (lf) { var lw = 300, lh = lw * lf.height / lf.width, lx = (W - lw) / 2, ly = 130;
+    c.fillStyle = '#fff'; rr(c, lx - 14, ly - 14, lw + 28, lh + 28, 28); c.fill(); c.drawImage(lf, lx, ly, lw, lh); }
+  c.textAlign = 'center';
+  c.fillStyle = G; c.font = '800 34px ' + F; esp(c, '1ª CORRIDA E CAMINHADA FORÇA TOTAL', W/2, 560, 4);
+  c.fillStyle = '#8891a0'; c.font = '600 28px ' + F; esp(c, '20/12/2026 · SÃO PEDRO DA ALDEIA', W/2, 610, 3);
+  var size = 92; c.font = '800 ' + size + 'px ' + F; var ls = linhas(c, a.nm, W - 200);
+  while (ls.length > 3 && size > 56) { size -= 6; c.font = '800 ' + size + 'px ' + F; ls = linhas(c, a.nm, W - 200); }
+  var y = 760; c.fillStyle = '#ffffff';
+  ls.forEach(function(l){ c.fillText(l, W/2, y); y += size * 1.1; });
+  var dist = a.d === '5KM' ? 'CORRIDA 5KM' : 'CAMINHADA 3KM';
+  y += 20; c.fillStyle = G; c.font = '800 34px ' + F; esp(c, dist, W/2, y, 6);
+  y += 70; c.strokeStyle = 'rgba(212,175,55,0.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W/2 - 160, y); c.lineTo(W/2 + 160, y); c.stroke();
+  y += 150; c.fillStyle = '#8891a0'; c.font = '700 30px ' + F; esp(c, 'TEMPO', W/2, y - 110, 6);
+  var tg = c.createLinearGradient(0, y - 120, 0, y); tg.addColorStop(0, GL); tg.addColorStop(1, G);
+  c.fillStyle = tg; c.font = '900 150px ' + F; c.fillText(a.t, W/2, y + 30);
+  y += 170;
+  var ord = a.s === 'F' ? 'ª' : 'º', sexo = a.s === 'F' ? 'feminino' : 'masculino';
+  var col = [[a.p + ord, a.d === '5KM' ? 'geral ' + sexo : 'caminhada ' + sexo], ['Nº ' + a.n, 'número de peito']];
+  if (a.d === '5KM' && a.fx !== '-') col.push([a.fx, 'categoria']);
+  var cw = (W - 160) / col.length;
+  col.forEach(function(k, i){ var x = 80 + cw * i + cw / 2;
+    c.fillStyle = '#ffffff'; c.font = '800 64px ' + F; c.fillText(k[0], x, y + 40);
+    c.fillStyle = '#8891a0'; c.font = '600 26px ' + F; c.fillText(k[1].toUpperCase(), x, y + 90); });
+  if (lr) { var sx = lr.width * 0.02, sy = lr.height * 0.33, sw = lr.width * 0.96, sh = lr.height * 0.28, rw = 560, rh = rw * sh / sw;
+    c.save(); c.globalCompositeOperation = 'screen'; c.drawImage(lr, sx, sy, sw, sh, (W - rw) / 2, H - 175 - rh, rw, rh); c.restore(); }
+  c.fillStyle = '#8891a0'; c.font = '600 26px ' + F; esp(c, '022RUNNERS.COM.BR', W/2, H - 110, 4);
+  out.classList.add('on');
+  blob = null; cv.toBlob(function(b){ blob = b; }, 'image/png');
+  var f = new File([new Blob([''])], 'x.png', {type:'image/png'});
+  bShare.style.display = (navigator.canShare && navigator.canShare({files:[f]})) ? '' : 'none';
+  out.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+}
+function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function esp(c, t, x, y, sp){ if ('letterSpacing' in c) { c.letterSpacing = sp + 'px'; c.fillText(t, x + sp / 2, y); c.letterSpacing = '0px'; } else c.fillText(t, x, y); }
+function nomeArq(){ return 'forca-total-' + norm(cur.nm).replace(/[^a-z0-9]+/g, '-') + '.png'; }
+function comBlob(fn){ if (blob) fn(blob); else cv.toBlob(function(b){ blob = b; fn(b); }, 'image/png'); }
+bDown.onclick = function(){ if (!cur) return; comBlob(function(b){
+  var u = URL.createObjectURL(b), l = document.createElement('a'); l.href = u; l.download = nomeArq();
+  document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 4000); }); };
+bShare.onclick = function(){ if (!cur) return; comBlob(function(b){
+  var f = new File([b], nomeArq(), {type:'image/png'});
+  navigator.share({files:[f], title:'Meu resultado · Força Total'}).catch(function(){}); }); };
+})();
+</script>
+</body>
+</html>
