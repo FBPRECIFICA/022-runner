@@ -22,9 +22,16 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'Helvetica Neue
   animation:drift 22s ease-in-out infinite alternate;will-change:transform;}
 .hero-grain{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px);pointer-events:none;}
 @keyframes drift{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.06)}}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;}
+.hero-track{position:relative;height:100vh;height:100svh;}
+.hero-track.scrub{height:260vh;height:260svh;}
+.hero-track.scrub .hero{position:sticky;top:0;}
+.hero video{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity .8s;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);}
+@media (max-aspect-ratio:3/4){
+  .hero video{left:0;width:100%;transform:none;object-fit:cover;-webkit-mask-image:none;mask-image:none;}
+  .hero.has-video .hero-bg{display:none;}
+}
 .hero.has-video video{opacity:1;}
-.hero.has-video .hero-bg{display:none;}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,19,.55),rgba(10,13,19,.35) 40%,var(--bg) 98%);}
 .hero-in{position:relative;z-index:2;padding:0 22px;will-change:transform,opacity;}
 .hero-logo{width:132px;height:auto;border-radius:16px;background:#fff;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.5);}
@@ -168,10 +175,11 @@ table.full-table tbody tr.pos-1 td:first-child,table.full-table tbody tr.pos-2 t
 </head>
 <body>
 
+<div class="hero-track" id="heroTrack">
 <header class="hero" id="hero">
   <div class="hero-bg"></div>
   <div class="hero-grain"></div>
-  <video id="heroVideo" muted loop playsinline autoplay preload="metadata" poster="/resultados/media/forca-total-abertura.jpg" aria-hidden="true">
+  <video id="heroVideo" muted playsinline preload="auto" poster="/resultados/media/forca-total-abertura.jpg" aria-hidden="true">
     <source src="/resultados/media/forca-total-abertura.mp4" type="video/mp4">
   </video>
   <div class="hero-shade"></div>
@@ -185,6 +193,7 @@ table.full-table tbody tr.pos-1 td:first-child,table.full-table tbody tr.pos-2 t
   </div>
   <div class="hint">Role para ver o pódio<i></i></div>
 </header>
+</div>
 
 <main class="main">
   <div class="thread"><div class="thread-fill"></div></div>
@@ -593,11 +602,19 @@ var fmt = function(s){ s = Math.round(s); var h = Math.floor(s/3600), m = Math.f
   return (h ? h + ':' + String(m).padStart(2,'0') : String(m).padStart(2,'0')) + ':' + String(x).padStart(2,'0'); };
 
 /* Abertura: vídeo só entra quando o arquivo existir */
-var hero = document.getElementById('hero'), vid = document.getElementById('heroVideo');
+var hero = document.getElementById('hero'), track = document.getElementById('heroTrack'), vid = document.getElementById('heroVideo');
+var vidDur = 0, vidBusy = false, vidWant = 0;
+function vidSeek(t){ vidWant = t; if (vidBusy || !vidDur) return; if (Math.abs(vid.currentTime - t) < 0.033) return; vidBusy = true; vid.currentTime = t; }
 if (vid) {
-  vid.addEventListener('loadeddata', function(){ hero.classList.add('has-video'); var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); });
-  vid.addEventListener('error', function(){ vid.remove(); }, true);
-  if (reduce) { vid.removeAttribute('autoplay'); }
+  vid.addEventListener('loadedmetadata', function(){
+    vidDur = vid.duration || 0; if (!vidDur) return;
+    hero.classList.add('has-video'); track.classList.add('scrub'); vid.pause(); tick();
+  });
+  vid.addEventListener('seeked', function(){ vidBusy = false; if (Math.abs(vid.currentTime - vidWant) >= 0.033) vidSeek(vidWant); });
+  vid.addEventListener('error', function(){ vid.remove(); vid = null; }, true);
+  /* iPhone: libera a busca de quadros no primeiro toque, sem tocar o vídeo */
+  window.addEventListener('touchstart', function un(){ window.removeEventListener('touchstart', un);
+    if (!vid) return; var pr = vid.play(); if (pr && pr.then) pr.then(function(){ vid.pause(); vidSeek(vidWant); }).catch(function(){}); }, {passive:true});
 }
 
 /* Rota real: só desenha se o arquivo de percurso existir (lista de [lat,lng]) */
@@ -616,7 +633,7 @@ fetch('/resultados/media/forca-total-rota.json', {cache:'no-store'}).then(functi
   rotaSvg.classList.add('on'); tick();
 }).catch(function(){});
 
-var heroIn = document.querySelector('.hero-in');
+var heroIn = document.querySelector('.hero-in'), hint = document.querySelector('.hint');
 var thread = document.querySelector('.thread'), fill = document.querySelector('.thread-fill');
 var nodes = [].slice.call(document.querySelectorAll('.node'));
 var pods = [].slice.call(document.querySelectorAll('[data-podium]')).map(function(el){
@@ -627,8 +644,13 @@ var pods = [].slice.call(document.querySelectorAll('[data-podium]')).map(functio
 
 function tick(){
   var vh = window.innerHeight, y = window.pageYOffset;
-  var hp = clamp(y / (vh * 0.8));
-  if (heroIn) { heroIn.style.opacity = 1 - hp * 0.9; heroIn.style.transform = 'translate3d(0,' + (hp * -40) + 'px,0)'; }
+  var scrub = track.classList.contains('scrub');
+  var run = scrub ? Math.max(1, track.offsetHeight - vh) : vh * 0.8;
+  var vp = clamp(y / run);
+  if (scrub && vid) vidSeek((reduce ? 1 : vp) * Math.min(8.1, vidDur - 0.05));
+  var hp = clamp(y / (scrub ? run * 0.35 : vh * 0.8));
+  if (hint) hint.style.opacity = 1 - hp;
+  if (heroIn) { heroIn.style.opacity = 1 - hp; heroIn.style.transform = 'translate3d(0,' + (hp * -40) + 'px,0)'; }
   if (rotaPath) rotaPath.style.strokeDashoffset = rotaLen * (1 - (reduce ? 1 : clamp(0.25 + hp)));
 
   var tr = thread.getBoundingClientRect(), mark = vh * 0.62;
