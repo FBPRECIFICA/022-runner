@@ -9,6 +9,10 @@ const RESULTS_BY_SLUG: Record<string, { file: string; title: string }> = {
     title: '1ª Corrida do Aniversário da Arena MMP',
   },
   'balneario-run': { file: '/resultados/balneario-run.html', title: 'Balneário Run' },
+  'forca-total-trail-run': {
+    file: '/resultados/forca-total.html',
+    title: '1ª Corrida e Caminhada Força Total',
+  },
 };
 
 export function EventResultsPage() {
